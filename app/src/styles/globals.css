@@ -1,0 +1,1673 @@
+/* KaTeX styles for LaTeX rendering */
+@import "katex/dist/katex.min.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.workspace-editor {
+  min-height: calc(100vh - 240px);
+  color: #0f172a;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  outline: none;
+}
+
+.workspace-editor > * + * {
+  margin-top: 0.9rem;
+}
+
+.workspace-editor h1,
+.workspace-editor h2,
+.workspace-editor h3,
+.workspace-editor h4,
+.workspace-editor h5,
+.workspace-editor h6 {
+  color: #020617;
+  font-family: "Segoe UI", Inter, sans-serif;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-top: 1.8rem;
+}
+
+.workspace-editor h1 { font-size: 2.4rem; }
+.workspace-editor h2 { font-size: 1.85rem; }
+.workspace-editor h3 { font-size: 1.45rem; }
+
+.workspace-editor p.is-editor-empty:first-child::before {
+  color: #94a3b8;
+  content: attr(data-placeholder);
+  float: left;
+  height: 0;
+  pointer-events: none;
+}
+
+.workspace-editor ul {
+  margin-left: 1.4rem;
+  list-style: disc;
+}
+
+.workspace-editor ol {
+  margin-left: 1.4rem;
+  list-style: decimal;
+}
+
+.workspace-editor a {
+  color: #0369a1;
+  text-decoration: underline;
+}
+
+.workspace-editor blockquote {
+  border-left: 3px solid #cbd5e1;
+  color: #475569;
+  margin-left: 0;
+  padding-left: 1rem;
+}
+
+.workspace-editor pre {
+  background: #0f172a;
+  border-radius: 1rem;
+  color: #e2e8f0;
+  overflow-x: auto;
+  padding: 1rem 1.1rem;
+}
+
+.workspace-editor code {
+  font-family: "Cascadia Code", "JetBrains Mono", Consolas, monospace;
+  font-size: 0.92em;
+}
+
+.workspace-code-toolbar {
+  align-items: center;
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 0.4rem;
+}
+
+.workspace-code-select {
+  background: #0f172a;
+  border: 1px solid #334155;
+  border-radius: 999px;
+  color: #cbd5e1;
+  font-size: 0.75rem;
+  padding: 0.2rem 0.65rem;
+}
+
+/* Typography tokens — shared with the landing page ("commonplace book").
+   Same font-family stacks the Welcome screen uses so the whole product reads as
+   ONE object. Cormorant Garamond (display), Source Serif 4 (reading body),
+   Iosevka/JetBrains Mono (mono) render premium where installed and degrade
+   gracefully to Georgia/system serif otherwise (Tauri CSP blocks remote webfonts,
+   so we intentionally rely on the identical local-font fallback chain as Welcome). */
+:root {
+  --font-display: 'Cormorant Garamond', 'Source Serif 4', Georgia, serif;
+  --font-body: 'Source Serif 4', 'Charter', Georgia, 'Times New Roman', serif;
+  --font-mono: 'Iosevka', 'JetBrains Mono', 'Cascadia Code', Consolas, monospace;
+}
+
+/* Dark theme (default) — WARM espresso, not cold slate. The editor now inherits
+   the landing page's soul: ink-brown-tinted darks, cream-tinted text, terracotta
+   accent (#8B5A3C family, lifted for dark-bg contrast). */
+:root,
+[data-theme="dark"] {
+  --fp-bg: #16110b;             /* deep warm espresso — the "desk" */
+  --fp-bg-secondary: #1d1710;   /* panels: file tree, tabs, status bar */
+  --fp-bg-tertiary: #241d14;    /* toolbars, inputs */
+  --fp-surface: #2c2317;        /* raised: popovers, active rows */
+  --fp-border: #3a2f20;         /* warm brown hairline */
+  --fp-text: #f0e7d6;           /* warm cream ink */
+  --fp-text-secondary: #cbbba0; /* tan */
+  --fp-text-muted: #9e8e74;     /* muted taupe */
+  --fp-accent: #c0865a;         /* terracotta (warm) */
+  --fp-accent-hover: #d89e70;
+  --fp-accent-glow: #e7bc8e;
+  --fp-page-bg: #f4ead9;        /* warm paper for document-mode sheets */
+  --fp-doc-text: #2a241b;       /* sepia ink on paper */
+  --fp-canvas: #171009;         /* writing desk behind the note sheet */
+  --fp-desk-doc: #0d0904;       /* deeper desk behind the doc-mode cream sheet */
+  --fp-paper: #251e13;          /* the note-mode paper sheet (lifted clear of the desk) */
+  --fp-accent-soft: rgba(192, 134, 90, 0.14);
+  --fp-accent-strong: rgba(192, 134, 90, 0.26);
+}
+
+/* Light theme — WARM cream paper, matched to the landing page palette. */
+[data-theme="light"] {
+  --fp-bg: #f4efe6;             /* cream paper (landing --bg) */
+  --fp-bg-secondary: #ebe3d4;   /* deeper cream panels */
+  --fp-bg-tertiary: #e3d9c6;    /* toolbars */
+  --fp-surface: #fbf8f1;        /* raised surface (landing --surface) */
+  --fp-border: #d9cfb8;         /* landing --border */
+  --fp-text: #2a241b;           /* sepia ink (landing --fg) */
+  --fp-text-secondary: #524936;
+  --fp-text-muted: #6b6053;     /* landing --muted */
+  --fp-accent: #8b5a3c;         /* landing --accent */
+  --fp-accent-hover: #a56c48;
+  --fp-accent-glow: #c9a66b;    /* landing --accent-2 */
+  --fp-page-bg: #fbf8f1;        /* document-mode sheet: warm white */
+  --fp-doc-text: #2a241b;
+  --fp-canvas: #ede6d8;         /* writing desk (light) */
+  --fp-desk-doc: #d6cbb3;       /* darker kraft desk so the cream doc sheet has a real edge */
+  --fp-paper: #fbf8f1;          /* note-mode paper sheet (light) */
+  --fp-accent-soft: rgba(139, 90, 60, 0.12);
+  --fp-accent-strong: rgba(139, 90, 60, 0.20);
+}
+
+/* WCAG AA — light theme only. The lifted accent (--fp-accent-hover #a56c48) is
+   tuned for contrast on DARK surfaces; on the light theme's soft accent fills and
+   as a link color it lands ~2.9–3.8:1 (fails AA for text). Use the base accent
+   (--fp-accent #8b5a3c ≈ 4.6–5.1:1) for on-soft / link text here. Dark theme keeps
+   accent-hover, which passes on its dark backgrounds. */
+[data-theme="light"] .editor-btn--primary,
+[data-theme="light"] .editor-btn--primary:hover:not(:disabled),
+[data-theme="light"] .editor-btn.is-active,
+[data-theme="light"] .editor-segment button.is-active,
+[data-theme="light"] .preview-content a,
+[data-theme="light"] .rich-editor-content a {
+  color: var(--fp-accent);
+}
+
+/* ===== Editor chrome — header toolbar, mode toggle, overflow menu, tabs ===== */
+.editor-header {
+  background: linear-gradient(135deg, var(--fp-bg-tertiary) 0%, var(--fp-bg-secondary) 55%, var(--fp-bg) 100%);
+  border-bottom: 1px solid var(--fp-border);
+}
+
+.editor-wordmark {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: italic;
+  letter-spacing: 0.01em;
+}
+
+/* Quiet, warm chrome buttons — soft, considered, not stark rounded-slate */
+.editor-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 13px;
+  border-radius: 8px;
+  border: 1px solid var(--fp-border);
+  background: transparent;
+  color: var(--fp-text-secondary);
+  font-size: 13px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, border-color 140ms ease;
+}
+.editor-btn:hover:not(:disabled) {
+  background: var(--fp-surface);
+  color: var(--fp-text);
+  border-color: var(--fp-accent);
+}
+.editor-btn:disabled { opacity: 0.4; cursor: default; }
+.editor-btn.is-active {
+  background: var(--fp-accent-soft);
+  color: var(--fp-accent-hover);
+  border-color: var(--fp-accent);
+}
+.editor-btn--primary {
+  color: var(--fp-accent-hover);
+  border-color: var(--fp-accent);
+  background: var(--fp-accent-soft);
+}
+.editor-btn--primary:hover:not(:disabled) {
+  background: var(--fp-accent-strong);
+  color: var(--fp-accent-hover);
+  border-color: var(--fp-accent);
+}
+.editor-btn--icon { padding: 5px 11px; }
+
+.editor-divider {
+  width: 1px;
+  height: 22px;
+  background: var(--fp-border);
+  margin: 0 3px;
+  flex-shrink: 0;
+}
+
+/* Segmented Note / Document layout toggle */
+.editor-segment {
+  display: inline-flex;
+  border: 1px solid var(--fp-border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--fp-bg);
+}
+.editor-segment button {
+  padding: 7px 14px;
+  font-size: 13px;
+  line-height: 1;
+  color: var(--fp-text-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease;
+}
+.editor-segment button + button { border-left: 1px solid var(--fp-border); }
+.editor-segment button:hover { color: var(--fp-text); }
+.editor-segment button.is-active {
+  background: var(--fp-accent-soft);
+  color: var(--fp-accent-hover);
+}
+
+/* Overflow (⋯) menu */
+.editor-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 8px);
+  z-index: 60;
+  min-width: 212px;
+  padding: 6px;
+  border-radius: 12px;
+  border: 1px solid var(--fp-border);
+  background: var(--fp-surface);
+  box-shadow: 0 18px 48px -16px rgba(0, 0, 0, 0.55);
+}
+.editor-menu-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  font-size: 13px;
+  color: var(--fp-text-secondary);
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, transform 80ms ease;
+}
+.editor-menu-item:hover:not(:disabled),
+.editor-menu-item:focus-visible:not(:disabled) {
+  background: var(--fp-accent-soft);
+  color: var(--fp-text);
+  outline: none;
+}
+.editor-menu-item:active:not(:disabled) {
+  background: var(--fp-accent-strong);
+  transform: scale(0.985);
+}
+/* Legible-but-clearly-disabled: full-opacity muted taupe reads at rest where the
+   old opacity:0.4 washed the label out to unreadable. Keyboard hint dims further. */
+.editor-menu-item:disabled {
+  color: var(--fp-text-muted);
+  cursor: default;
+}
+.editor-menu-item:disabled .editor-menu-kbd { opacity: 0.55; }
+.editor-menu-kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: var(--fp-text-muted);
+  white-space: nowrap;
+}
+.editor-menu-sep {
+  height: 1px;
+  margin: 5px 6px;
+  background: var(--fp-border);
+}
+
+/* Tabs — warm, intentional active state (accent underline, not stark white) */
+.editor-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 168px;
+  max-width: 250px;
+  padding: 7px 12px;
+  border-radius: 9px 9px 0 0;
+  font-size: 13px;
+  text-align: left;
+  color: var(--fp-text-muted);
+  background: transparent;
+  box-shadow: inset 0 -2px 0 transparent;
+  cursor: pointer;
+  transition: background 140ms ease, color 140ms ease, box-shadow 140ms ease;
+}
+.editor-tab:hover {
+  color: var(--fp-text-secondary);
+  background: var(--fp-surface);
+}
+.editor-tab.is-active {
+  color: var(--fp-text);
+  background: var(--fp-bg);
+  box-shadow: inset 0 -2px 0 var(--fp-accent);
+}
+/* Refined tab focus — a soft inset accent ring instead of the stark full-perimeter
+   outline that read as a "giant orange box" around a fresh Untitled tab. Still a
+   clearly visible keyboard focus indicator (a11y), just tasteful and in-system. */
+.editor-tab button:focus-visible {
+  outline: none;
+  border-radius: 7px;
+  box-shadow: inset 0 0 0 1.5px var(--fp-accent), 0 0 0 3px var(--fp-accent-soft);
+}
+
+/* Accent color overrides */
+/* Distinctive, non-generic accent options (replacing the old generic violet/blue).
+   NOTE: the selector keys stay "violet"/"blue" because the AccentColor union +
+   the Settings swatch picker (src/types/index.ts, src/components/Settings.tsx)
+   are out of scope for this change — those labels/swatches still read
+   "Violet"/"Blue" and should be renamed to "Sage"/"Plum" when that type is next
+   touched. No live code currently sets [data-accent], so these are opt-in. */
+[data-accent="violet"] {
+  /* Warm plum — earthy, muted, not a generic purple */
+  --fp-accent: #9c6b7d;
+  --fp-accent-hover: #b3849a;
+  --fp-accent-glow: #d0adbd;
+}
+[data-accent="blue"] {
+  /* Sage green — soft botanical, not a generic blue */
+  --fp-accent: #7d9471;
+  --fp-accent-hover: #93a988;
+  --fp-accent-glow: #b7c9ad;
+}
+[data-accent="emerald"] {
+  --fp-accent: #10b981;
+  --fp-accent-hover: #34d399;
+  --fp-accent-glow: #6ee7b7;
+}
+[data-accent="rose"] {
+  --fp-accent: #f43f5e;
+  --fp-accent-hover: #fb7185;
+  --fp-accent-glow: #fda4af;
+}
+
+/* High contrast mode — WCAG AAA compliant */
+[data-high-contrast="true"][data-theme="dark"] {
+  --fp-bg: #000000;
+  --fp-bg-secondary: #0a0a0a;
+  --fp-bg-tertiary: #1a1a1a;
+  --fp-surface: #222222;
+  --fp-border: #666666;
+  --fp-text: #ffffff;
+  --fp-text-secondary: #e0e0e0;
+  --fp-text-muted: #aaaaaa;
+  --fp-accent: #6d9fff;
+  --fp-accent-hover: #99bfff;
+  --fp-accent-glow: #cce0ff;
+}
+[data-high-contrast="true"][data-theme="light"] {
+  --fp-bg: #ffffff;
+  --fp-bg-secondary: #f5f5f5;
+  --fp-bg-tertiary: #ebebeb;
+  --fp-surface: #ffffff;
+  --fp-border: #333333;
+  --fp-text: #000000;
+  --fp-text-secondary: #1a1a1a;
+  --fp-text-muted: #555555;
+  --fp-accent: #0044cc;
+  --fp-accent-hover: #0033aa;
+  --fp-accent-glow: #336699;
+}
+[data-high-contrast="true"] button:focus-visible,
+[data-high-contrast="true"] input:focus-visible,
+[data-high-contrast="true"] select:focus-visible,
+[data-high-contrast="true"] [tabindex]:focus-visible {
+  outline: 3px solid var(--fp-accent) !important;
+  outline-offset: 2px !important;
+}
+
+/* Typewriter mode — keeps active line vertically centered */
+.typewriter-mode .ProseMirror {
+  padding-bottom: 50vh !important;
+}
+.typewriter-mode .cm-editor .cm-scroller {
+  padding-bottom: 50vh !important;
+}
+
+/* Focus dimming — fade non-active content */
+.focus-dimming-sentence .ProseMirror p,
+.focus-dimming-sentence .ProseMirror h1,
+.focus-dimming-sentence .ProseMirror h2,
+.focus-dimming-sentence .ProseMirror h3,
+.focus-dimming-sentence .ProseMirror h4,
+.focus-dimming-sentence .ProseMirror h5,
+.focus-dimming-sentence .ProseMirror h6,
+.focus-dimming-sentence .ProseMirror li,
+.focus-dimming-sentence .ProseMirror blockquote {
+  opacity: 0.25;
+  transition: opacity 0.2s ease;
+}
+.focus-dimming-sentence .ProseMirror .has-focus,
+.focus-dimming-sentence .ProseMirror p:focus-within,
+.focus-dimming-sentence .ProseMirror *:has(> .ProseMirror-selectednode) {
+  opacity: 1 !important;
+}
+
+.focus-dimming-paragraph .ProseMirror > * {
+  opacity: 0.25;
+  transition: opacity 0.2s ease;
+}
+.focus-dimming-paragraph .ProseMirror > .has-focus,
+.focus-dimming-paragraph .ProseMirror > *:focus-within {
+  opacity: 1 !important;
+}
+
+/* Authorship highlighting */
+.authorship-ai {
+  background: rgba(139, 92, 246, 0.08);
+  border-bottom: 2px dotted rgba(139, 92, 246, 0.4);
+}
+.authorship-ai-indicator {
+  position: relative;
+}
+.authorship-ai-indicator::after {
+  content: "AI";
+  position: absolute;
+  top: -8px;
+  right: -4px;
+  font-size: 8px;
+  padding: 0 3px;
+  background: rgba(139, 92, 246, 0.3);
+  color: #c084fc;
+  border-radius: 3px;
+  pointer-events: none;
+}
+
+/* Icon tinting — black source icons, inverted to white in dark theme */
+[data-theme="dark"] .icon-tint {
+  filter: invert(1);
+}
+[data-theme="light"] .icon-tint {
+  filter: none;
+}
+
+/* Base styles */
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  background: var(--fp-bg);
+  color: var(--fp-text);
+  overflow: hidden;
+  user-select: none;
+}
+
+/* The chrome is not selectable, but anything a person may want to copy is:
+   fields, code, dialogs, alerts and status messages. */
+input,
+textarea,
+[contenteditable="true"],
+pre,
+code,
+[role="dialog"],
+[role="alertdialog"],
+[role="alert"],
+[role="status"],
+.selectable {
+  user-select: text;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--fp-bg-secondary);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--fp-border);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--fp-text-muted);
+}
+
+/* CodeMirror overrides */
+.cm-editor {
+  height: 100% !important;
+  font-family: "Cascadia Code", "JetBrains Mono", "Fira Code", "Consolas", monospace !important;
+  background: transparent !important;
+}
+.cm-editor .cm-scroller {
+  font-family: inherit !important;
+}
+.cm-editor .cm-content {
+  padding: 8px 0 !important;
+}
+.cm-editor .cm-gutters {
+  background: var(--fp-bg-secondary) !important;
+  border-right: 1px solid var(--fp-border) !important;
+  color: var(--fp-text-muted) !important;
+}
+.cm-editor .cm-activeLineGutter {
+  background: var(--fp-bg-tertiary) !important;
+  color: var(--fp-text-secondary) !important;
+}
+.cm-editor .cm-activeLine {
+  background: var(--fp-accent-soft) !important;
+}
+.cm-editor .cm-cursor {
+  border-left-color: var(--fp-accent) !important;
+  border-left-width: 2px !important;
+}
+.cm-editor .cm-selectionBackground {
+  background: rgba(192, 134, 90, 0.20) !important;
+}
+.cm-editor.cm-focused .cm-selectionBackground {
+  background: rgba(192, 134, 90, 0.30) !important;
+}
+.cm-editor .cm-placeholder {
+  color: var(--fp-text-muted) !important;
+}
+
+/* Preview pane markdown styling */
+.preview-content {
+  padding: 24px;
+  line-height: 1.7;
+  font-size: 15px;
+  color: var(--fp-text);
+  overflow-y: auto;
+  height: 100%;
+}
+.preview-content h1 { font-size: 2em; font-weight: 700; margin: 0.67em 0; border-bottom: 1px solid var(--fp-border); padding-bottom: 0.3em; }
+.preview-content h2 { font-size: 1.5em; font-weight: 600; margin: 0.83em 0; border-bottom: 1px solid var(--fp-border); padding-bottom: 0.2em; }
+.preview-content h3 { font-size: 1.25em; font-weight: 600; margin: 1em 0; }
+.preview-content h4 { font-size: 1em; font-weight: 600; margin: 1em 0; }
+.preview-content p { margin: 0.8em 0; }
+.preview-content a { color: var(--fp-accent-hover); text-decoration: underline; }
+.preview-content code {
+  background: var(--fp-bg-tertiary);
+  padding: 0.15em 0.4em;
+  border-radius: 4px;
+  font-family: "Cascadia Code", "JetBrains Mono", monospace;
+  font-size: 0.9em;
+}
+.preview-content pre {
+  background: var(--fp-bg-tertiary);
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 1em 0;
+}
+.preview-content pre code {
+  background: none;
+  padding: 0;
+}
+.preview-content blockquote {
+  border-left: 3px solid var(--fp-accent);
+  padding-left: 16px;
+  margin: 1em 0;
+  color: var(--fp-text-secondary);
+}
+.preview-content ul, .preview-content ol { padding-left: 2em; margin: 0.5em 0; }
+.preview-content li { margin: 0.25em 0; }
+.preview-content table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+.preview-content th, .preview-content td { border: 1px solid var(--fp-border); padding: 8px 12px; text-align: left; }
+.preview-content th { background: var(--fp-bg-tertiary); font-weight: 600; }
+.preview-content hr { border: none; border-top: 1px solid var(--fp-border); margin: 2em 0; }
+.preview-content img { max-width: 100%; border-radius: 8px; }
+
+/* KaTeX display math */
+.preview-content .katex-display {
+  overflow-x: auto;
+  padding: 8px 0;
+}
+
+/* ===== Rich Editor (TipTap) ===== */
+
+/* The writing "desk" — the scroll area behind the sheet. A touch darker/warmer
+   than the panels so the paper column reads as a physical leaf resting on it. */
+.rich-editor-scroll {
+  background:
+    radial-gradient(120% 60% at 50% -10%, rgba(192, 134, 90, 0.05), transparent 60%),
+    var(--fp-canvas, #171009);
+}
+
+/* Doc/print mode — read the cream page as a real SHEET on a desk, not a canvas
+   that fills the pane. The page GEOMETRY (size, margins, per-sheet shadow, page
+   breaks) is JS-computed with inline styles in RichEditor.tsx and left untouched;
+   this only deepens the surrounding desk and frames it with a gutter so the sheet
+   edge and its (inline) drop shadow actually read. Scoped to doc mode via :has()
+   on the doc-flex editor so note mode keeps its own warm desk. The sheet's own
+   edge/shadow stay JS-driven — we strengthen contrast AROUND it, not on it. */
+.rich-editor-scroll:has(.rich-editor-doc-flex) {
+  background:
+    radial-gradient(150% 55% at 50% 0%, rgba(0, 0, 0, 0.14), transparent 60%),
+    var(--fp-desk-doc, #0d0904);
+  padding: 28px 40px 72px;
+  /* The sheet is FIT to the pane width (RichEditor scales the true-size stage
+     down to availableWidth/pageWidth ≤ 1), so the whole page + every line is
+     visible at rest — no right-edge clip, no horizontal scroll. Geometry stays
+     print-accurate (JS-computed at 1:1); only the rendered stage is scaled.
+     overflow-x is hidden so sub-pixel rounding can't summon a phantom scrollbar. */
+  overflow-x: hidden;
+}
+
+/* Paper container — note mode. A warm, softly-framed sheet with a quiet shadow so
+   the writing column is the star rather than text lost in empty black. */
+.rich-editor-paper {
+  min-height: calc(100% - 20px);
+  margin-top: 20px !important;
+  overflow-wrap: break-word;
+  word-break: break-word;
+  background: var(--fp-paper);
+  border: 1px solid var(--fp-border);
+  border-bottom: none;
+  border-radius: 10px 10px 0 0;
+  box-shadow:
+    0 1px 0 rgba(255, 255, 255, 0.03) inset,
+    0 28px 64px -30px rgba(0, 0, 0, 0.6);
+}
+
+/* Note metadata (folder / archive / tags) rides on the sheet, tucked close to the
+   writing so the note starts near the top rather than after a dark void. */
+.rich-editor-note-meta {
+  margin-bottom: 6px;
+}
+
+/* Give the rendered note column a manuscript measure (~66ch / 42em) even if the
+   page is set wider — a comfortable reading column, not a full-bleed slab. */
+.rich-editor-content.rich-editor-note {
+  max-width: min(100%, 42em);
+  margin-left: auto;
+  margin-right: auto;
+}
+
+/* Paper container — doc mode (page-aware) */
+.rich-editor-doc-mode {
+  min-height: 100%;
+  background-color: var(--fp-bg, #0f0f1a);
+}
+
+/* Editor content area — doc mode uses fixed document colors, note mode follows theme */
+.rich-editor-content {
+  outline: none;
+  line-height: var(--doc-lh, 1.75);
+  color: var(--fp-doc-text);
+  caret-color: var(--fp-accent);
+  user-select: text;
+  tab-size: 4;
+  -moz-tab-size: 4;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+.rich-editor-content .suggested-insert {
+  background-color: rgba(34, 197, 94, 0.18);
+  color: rgb(34, 197, 94);
+  border-bottom: 2px solid rgb(34, 197, 94);
+}
+.rich-editor-content .suggested-delete {
+  background-color: rgba(239, 68, 68, 0.18);
+  color: rgb(239, 68, 68);
+  text-decoration: line-through;
+}
+.rich-editor-content.rich-editor-note {
+  color: var(--fp-text);
+}
+.rich-editor-content.rich-editor-doc-flex {
+  display: flex;
+  flex-direction: column;
+}
+
+/* Doc-mode reading polish — make the cream page read as a printed leaf rather
+   than a flat "beige preview panel". CSS-only and additive: page dimensions,
+   margins, and sheet geometry stay entirely JS-driven (untouched). This only
+   refines the ink on the page — crisper glyph rendering, print-style hyphenation
+   so justified-feeling lines don't leave ragged rivers, and a guarantee that long
+   unbroken tokens (URLs, code) wrap instead of clipping past the page edge. */
+.rich-editor-content.rich-editor-doc-flex {
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  hyphens: auto;
+  -webkit-hyphens: auto;
+  overflow-wrap: anywhere;
+  word-break: normal;
+}
+
+.rich-editor-content > * + * {
+  margin-top: 0.5em;
+}
+
+/* Headings */
+.rich-editor-content h1 {
+  font-size: 2em;
+  font-weight: 700;
+  line-height: 1.3;
+  margin-top: 1em;
+  margin-bottom: 0.4em;
+}
+.rich-editor-content h2 {
+  font-size: 1.5em;
+  font-weight: 600;
+  line-height: 1.35;
+  margin-top: 0.8em;
+  margin-bottom: 0.3em;
+}
+.rich-editor-content h3 {
+  font-size: 1.25em;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 0.7em;
+  margin-bottom: 0.2em;
+}
+.rich-editor-content h4 {
+  font-size: 1.1em;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 0.6em;
+  margin-bottom: 0.2em;
+}
+.rich-editor-content h5 {
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 0.5em;
+  margin-bottom: 0.15em;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+.rich-editor-content h6 {
+  font-size: 0.9em;
+  font-weight: 600;
+  line-height: 1.4;
+  margin-top: 0.5em;
+  margin-bottom: 0.15em;
+  color: var(--fp-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Task list (checklist) */
+.rich-editor-content ul[data-type="taskList"] {
+  list-style: none;
+  padding-left: 0.5em;
+}
+.rich-editor-content ul[data-type="taskList"] li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.5em;
+}
+.rich-editor-content ul[data-type="taskList"] li > label {
+  flex-shrink: 0;
+  margin-top: 0.15em;
+}
+.rich-editor-content ul[data-type="taskList"] li > label input[type="checkbox"] {
+  cursor: pointer;
+  width: 1em;
+  height: 1em;
+  accent-color: var(--fp-accent);
+}
+.rich-editor-content ul[data-type="taskList"] li[data-checked="true"] > div {
+  text-decoration: line-through;
+  opacity: 0.6;
+}
+
+/* Paragraphs */
+.rich-editor-content p {
+  margin-top: var(--doc-ps, 8px);
+  margin-bottom: 0;
+  text-indent: var(--doc-indent, 0px);
+}
+
+/* Links */
+.rich-editor-content a {
+  color: var(--fp-accent-hover);
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+/* Inline code */
+.rich-editor-content code {
+  background: var(--fp-bg-tertiary);
+  padding: 0.1em 0.35em;
+  border-radius: 4px;
+  font-family: "Cascadia Code", "JetBrains Mono", monospace;
+  font-size: 0.88em;
+}
+
+/* Code block */
+.rich-editor-content pre {
+  background: var(--fp-bg-tertiary);
+  padding: 16px 20px;
+  border-radius: 8px;
+  overflow-x: auto;
+  margin: 0.8em 0;
+  font-family: "Cascadia Code", monospace;
+  font-size: 0.9em;
+  line-height: 1.6;
+}
+.rich-editor-content pre code {
+  background: none;
+  padding: 0;
+  font-size: inherit;
+}
+
+/* Blockquote */
+.rich-editor-content blockquote {
+  border-left: 3px solid var(--fp-accent);
+  padding-left: 16px;
+  margin: 0.6em 0;
+  color: var(--fp-text-secondary);
+  font-style: italic;
+}
+
+/* Lists */
+.rich-editor-content ul { list-style: disc; padding-left: 1.5em; margin: 0.4em 0; }
+.rich-editor-content ol { list-style: decimal; padding-left: 1.5em; margin: 0.4em 0; }
+.rich-editor-content li { margin: 0.15em 0; }
+.rich-editor-content li p { margin: 0; }
+
+/* Horizontal rule */
+.rich-editor-content hr {
+  border: none;
+  border-top: 2px solid var(--fp-border);
+  margin: 1.5em 0;
+}
+
+/* Highlight */
+.rich-editor-content mark {
+  background: rgba(251, 191, 36, 0.3);
+  padding: 0.05em 0.2em;
+  border-radius: 2px;
+}
+
+/* Equation block */
+.rich-editor-content .equation-block {
+  user-select: none;
+}
+.rich-editor-content .equation-block .katex-display-block {
+  overflow-x: auto;
+}
+.rich-editor-content .equation-block .katex {
+  font-size: 1.2em;
+}
+
+/* Columns layout */
+.rich-editor-content .columns-layout textarea {
+  font-family: inherit;
+  line-height: inherit;
+}
+
+/* Smart chip inline */
+.rich-editor-content span[data-type="smart-chip"] {
+  vertical-align: baseline;
+  line-height: 1;
+}
+
+/* Wiki links [[Page Name]] */
+.wiki-link {
+  color: var(--fp-accent);
+  text-decoration: none;
+  border-bottom: 1px dashed var(--fp-accent);
+  padding: 0 1px;
+  border-radius: 2px;
+  transition: background-color 0.15s, color 0.15s;
+  cursor: pointer;
+}
+.wiki-link:hover {
+  background: var(--fp-accent);
+  color: var(--fp-bg, #0f0f1a);
+  border-bottom-color: transparent;
+  text-decoration: none;
+}
+.wiki-link-exists {
+  color: var(--fp-accent);
+  border-bottom-color: var(--fp-accent);
+}
+.wiki-link-missing {
+  color: #ef4444;
+  border-bottom-style: dotted;
+  border-bottom-color: #ef4444;
+}
+.wiki-link-missing:hover {
+  background: #ef4444;
+  color: white;
+}
+
+/* Placeholder */
+.tiptap p.is-editor-empty:first-child::before {
+  content: attr(data-placeholder);
+  color: var(--fp-text-muted);
+  pointer-events: none;
+  float: left;
+  height: 0;
+  text-indent: 0;
+}
+
+/* ===== Document tables — a composed editorial table, not a boxy default grid.
+   A quiet outer frame + a heavier header rule carry the structure; internal
+   lines are lightened to soft hairlines so rows breathe. Uses border-collapse:
+   separate so the frame corners round cleanly and the header tint clips to them
+   (collapse ignores border-radius and lets edge cells override the frame color).
+   Applies to any TipTap table AND to spreadsheet ranges pasted from FluxSheets,
+   whose header arrives as a bold <td> first row rather than <th>. Tuned via
+   theme tokens so it reads right on the dark editor, the light theme, and the
+   cream doc/print sheet alike. */
+.ProseMirror table {
+  border-collapse: separate;
+  border-spacing: 0;
+  width: 100%;
+  margin: 1.1em 0;
+  table-layout: fixed;
+  overflow: hidden;
+  border: 1px solid var(--fp-border);
+  border-radius: 7px;
+  /* Keep figures column-aligned; never override the inline text-align that
+     FluxSheets sends on numeric cells (style="text-align:right"). */
+  font-variant-numeric: tabular-nums;
+}
+.ProseMirror table td,
+.ProseMirror table th {
+  /* Soft interior hairlines (right + bottom only, so nothing doubles) that read
+     lighter than the outer frame. */
+  border-right: 1px solid color-mix(in srgb, var(--fp-border) 45%, transparent);
+  border-bottom: 1px solid color-mix(in srgb, var(--fp-border) 45%, transparent);
+  padding: 10px 15px;
+  vertical-align: top;
+  position: relative;
+  min-width: 60px;
+}
+.ProseMirror table td:last-child,
+.ProseMirror table th:last-child {
+  border-right: none;
+}
+.ProseMirror table tr:last-child td,
+.ProseMirror table tr:last-child th {
+  border-bottom: none;
+}
+/* Cell paragraphs shouldn't inherit the body paragraph top-margin — keeps every
+   row evenly padded instead of lopsided. */
+.ProseMirror table td > p,
+.ProseMirror table th > p {
+  margin: 0;
+}
+/* Header emphasis — a faint warm tint, extra vertical air, and a heavy bottom
+   rule that separates head from body. `tr:first-child td` catches the FluxSheets
+   bold-<td> header row so it reads as a head even without real <th> (its bold
+   weight already arrives inline from the source). */
+.ProseMirror table th,
+.ProseMirror table tr:first-child td {
+  background: var(--fp-accent-soft);
+  font-weight: 600;
+  padding-top: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid var(--fp-border);
+}
+.tiptap table .selectedCell::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(99, 102, 241, 0.15);
+  pointer-events: none;
+}
+.tiptap table .column-resize-handle {
+  position: absolute;
+  right: -2px;
+  top: 0;
+  bottom: 0;
+  width: 4px;
+  background: var(--fp-accent, #c0865a);
+  cursor: col-resize;
+  z-index: 20;
+}
+.tiptap .tableWrapper {
+  overflow-x: auto;
+}
+
+/* TipTap Image styles */
+.tiptap img {
+  max-width: 100%;
+  height: auto;
+  border-radius: 4px;
+  margin: 0.5em 0;
+}
+.tiptap img.ProseMirror-selectednode {
+  outline: 2px solid var(--fp-accent, #c0865a);
+}
+
+/* Selection */
+::selection {
+  background: rgba(192, 134, 90, 0.32);
+}
+
+/* ===== Help content ===== */
+.help-content ul {
+  list-style: none;
+  padding-left: 0;
+  margin: 0.4em 0;
+}
+.help-content ul li {
+  position: relative;
+  padding-left: 1.2em;
+  margin: 0.35em 0;
+  line-height: 1.6;
+}
+.help-content ul li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--fp-accent);
+  opacity: 0.6;
+}
+.help-content p {
+  line-height: 1.65;
+}
+.help-content strong {
+  color: var(--fp-text);
+  font-weight: 600;
+}
+.help-content em {
+  color: var(--fp-accent);
+  font-style: italic;
+}
+
+/* Focus-visible ring for keyboard navigation — WCAG AA compliant */
+button:focus-visible,
+[tabindex]:focus-visible,
+a:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--fp-accent, #c0865a);
+  outline-offset: 2px;
+}
+
+/* =====================================================================
+   MANUSCRIPT CANVAS (note mode) — the editor as a commonplace-book leaf.
+   Inherits the landing page's soul: a folio page-marker, a left marginalia
+   rail separated by a dotted hairline, and manuscript-scale display-serif
+   headings. Additive + CSS-scoped to note mode; doc geometry untouched.
+   ===================================================================== */
+
+/* Page marker across the top of the writing card — mono, letter-spaced, muted,
+   set on a hairline like a printer's slug line. */
+.fs-folio-marker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.26em;
+  text-transform: uppercase;
+  color: var(--fp-text-muted);
+  padding-bottom: 9px;
+  margin-bottom: 14px;
+  border-bottom: 1px solid color-mix(in srgb, var(--fp-border) 70%, transparent);
+}
+.fs-folio-marker::after {
+  content: "";
+  flex: 1 1 auto;
+  height: 1px;
+  background: linear-gradient(90deg, color-mix(in srgb, var(--fp-accent) 30%, transparent), transparent);
+}
+
+/* Manuscript = a slim marginalia rail + the writing body. */
+.fs-manuscript {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+}
+.fs-manuscript-rail {
+  flex: 0 0 78px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 20px;
+  padding: 4px 16px 0 0;
+  margin-right: 24px;
+  border-right: 1px dotted color-mix(in srgb, var(--fp-accent) 42%, transparent);
+  user-select: none;
+  pointer-events: none;
+}
+.fs-rail-folio {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--fp-text-muted);
+}
+.fs-rail-note {
+  /* Faded-pencil marginalia. Uses the theme's muted token (not raw accent) so it
+     keeps AA contrast on BOTH the dark espresso note sheet and the light cream
+     one — a raw terracotta lands ~4:1 on the dark paper and fails AA. */
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  line-height: 1.1;
+  text-align: right;
+  color: var(--fp-text-muted);
+  transform: rotate(-2deg);
+}
+.fs-rail-note--alt { transform: rotate(1.5deg); }
+.fs-rail-doodle { width: 46px; height: 90px; opacity: 0.6; margin-top: 6px; }
+.fs-manuscript-body { flex: 1 1 auto; min-width: 0; }
+
+/* Note-mode headings read as MANUSCRIPT headings — display serif, not app-UI
+   bold. The explicit font-family on the heading overrides the inline body font
+   set on the ProseMirror root, so the title carries the landing page's voice. */
+.rich-editor-content.rich-editor-note h1 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 2.5em;
+  line-height: 1.06;
+  letter-spacing: -0.012em;
+  margin-top: 0.15em;
+  margin-bottom: 0.4em;
+  color: var(--fp-text);
+}
+.rich-editor-content.rich-editor-note h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-style: italic;
+  font-size: 1.7em;
+  line-height: 1.2;
+  color: var(--fp-text);
+}
+.rich-editor-content.rich-editor-note h3 {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 1.34em;
+  line-height: 1.3;
+  color: var(--fp-text);
+}
+
+/* Fold the rail away when the pane gets tight so the writing column keeps its
+   measure instead of being crushed. */
+@media (max-width: 900px) {
+  .fs-manuscript-rail { display: none; }
+}
+
+/* =====================================================================
+   DOC MODE — crop marks so the true-size sheet reads as a printed leaf on a
+   desk rather than a boxy app panel. Marks are drawn on the DESK just outside
+   the sheet stage; the sheet's own geometry/shadow stay JS-driven (untouched).
+   ===================================================================== */
+.fs-doc-stage::before,
+.fs-doc-stage::after {
+  content: "";
+  position: absolute;
+  width: 24px;
+  height: 24px;
+  pointer-events: none;
+  border: 1px solid color-mix(in srgb, var(--fp-accent) 48%, transparent);
+  opacity: 0.75;
+}
+.fs-doc-stage::before { top: -13px; left: -13px; border-right: 0; border-bottom: 0; }
+.fs-doc-stage::after { bottom: -13px; right: -13px; border-left: 0; border-top: 0; }
+
+/* =====================================================================
+   EDITORIAL RULER STRIP — the format toolbar as a slim typographer's ruler:
+   labeled trays (STYLE / TEXT / INSERT / CITE / REVIEW) divided by hairlines,
+   terracotta reserved for the active state only.
+   ===================================================================== */
+.fs-ruler {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  height: 42px;
+  padding: 0 6px;
+  background: linear-gradient(180deg, var(--fp-bg-tertiary), var(--fp-bg-secondary));
+  border-bottom: 1px solid var(--fp-border);
+  overflow-x: auto;
+  overflow-y: hidden;
+  flex-shrink: 0;
+  user-select: none;
+}
+.fs-ruler::-webkit-scrollbar { height: 0; }
+.fs-tray {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 1px;
+  padding: 0 9px;
+  flex-shrink: 0;
+}
+.fs-tray + .fs-tray::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 9px;
+  bottom: 9px;
+  width: 1px;
+  background: var(--fp-border);
+}
+.fs-tray--right { margin-left: auto; }
+.fs-tray-label {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--fp-text-muted);
+  margin-right: 8px;
+  white-space: nowrap;
+}
+.fs-tool {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 27px;
+  min-width: 27px;
+  padding: 0 5px;
+  border-radius: 5px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fp-text-secondary);
+  font-size: 12px;
+  line-height: 1;
+  cursor: pointer;
+  transition: background 120ms ease, color 120ms ease, border-color 120ms ease;
+}
+.fs-tool:hover { background: var(--fp-surface); color: var(--fp-text); }
+.fs-tool.is-active {
+  background: var(--fp-accent-soft);
+  color: var(--fp-accent-hover);
+  border-color: color-mix(in srgb, var(--fp-accent) 52%, transparent);
+}
+.fs-tool--wide { padding: 0 9px; gap: 6px; }
+.fs-select {
+  height: 27px;
+  border-radius: 5px;
+  border: 1px solid var(--fp-border);
+  background: var(--fp-surface);
+  color: var(--fp-text);
+  font-size: 12px;
+  padding: 0 6px;
+  cursor: pointer;
+  outline: none;
+}
+.fs-select:focus-visible { border-color: var(--fp-accent); }
+.fs-style-trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 27px;
+  padding: 0 10px;
+  border-radius: 5px;
+  border: 1px solid var(--fp-border);
+  background: var(--fp-surface);
+  color: var(--fp-text);
+  font-family: var(--font-display);
+  font-size: 14px;
+  line-height: 1;
+  cursor: pointer;
+  min-width: 104px;
+  justify-content: space-between;
+}
+.fs-style-trigger:hover { border-color: var(--fp-accent); }
+.fs-style-trigger .fs-style-caret {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--fp-text-muted);
+}
+.fs-style-menu {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  z-index: 60;
+  min-width: 176px;
+  padding: 5px;
+  border-radius: 9px;
+  border: 1px solid var(--fp-border);
+  background: var(--fp-surface);
+  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.6);
+}
+.fs-style-item {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 6px;
+  color: var(--fp-text-secondary);
+  cursor: pointer;
+  text-align: left;
+  transition: background 110ms ease, color 110ms ease;
+}
+.fs-style-item:hover,
+.fs-style-item:focus-visible { background: var(--fp-accent-soft); color: var(--fp-text); outline: none; }
+.fs-style-item.is-active { color: var(--fp-accent-hover); }
+.fs-style-item .fs-style-kbd {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--fp-text-muted);
+}
+.fs-style-item .fs-style-name-h1 { font-family: var(--font-display); font-size: 20px; }
+.fs-style-item .fs-style-name-h2 { font-family: var(--font-display); font-style: italic; font-size: 17px; }
+.fs-style-item .fs-style-name-h3 { font-family: var(--font-display); font-weight: 600; font-size: 15px; }
+
+/* Collab reduced to a quiet right-side status line, not a peer of the tools. */
+.fs-collab-status {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 3px 12px;
+  font-size: 11px;
+  color: var(--fp-text-muted);
+  background: var(--fp-bg-secondary);
+  border-bottom: 1px solid var(--fp-border);
+}
+
+/* =====================================================================
+   SHELF SIDEBARS — the file tree as a library shelf, the outline as a
+   "Contents" card echoing the landing page.
+   ===================================================================== */
+.fs-shelf-head {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.32em;
+  text-transform: uppercase;
+  color: var(--fp-text-muted);
+}
+.fs-shelf-sub {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-size: 15px;
+  color: var(--fp-text-secondary);
+}
+.fs-tree-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  min-height: 31px;
+  padding: 4px 10px 4px 12px;
+  border-left: 3px solid transparent;
+  text-align: left;
+  font-size: 13px;
+  color: var(--fp-text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: background 110ms ease, color 110ms ease, border-color 110ms ease;
+}
+.fs-tree-row:hover { background: var(--fp-surface); color: var(--fp-text); }
+.fs-tree-row.is-active {
+  border-left-color: var(--fp-accent);
+  background: color-mix(in srgb, var(--fp-accent) 9%, transparent);
+  color: var(--fp-text);
+}
+.fs-tree-glyph { width: 14px; text-align: center; color: var(--fp-text-muted); font-family: var(--font-mono); font-size: 11px; flex-shrink: 0; }
+.fs-tree-name { flex: 1 1 auto; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.fs-tree-dir > .fs-tree-name {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--fp-text-muted);
+}
+.fs-tree-count {
+  font-family: var(--font-mono);
+  font-size: 9px;
+  letter-spacing: 0.08em;
+  color: var(--fp-text-muted);
+  border: 1px solid var(--fp-border);
+  border-radius: 999px;
+  padding: 1px 6px;
+  flex-shrink: 0;
+}
+.fs-tree-actions {
+  /* Absolutely positioned so the hidden hover-actions never steal flow width from
+     the file/folder name (which otherwise truncated to "NOT…"). Still opacity-0
+     (not display:none) so E2E can click rename/del, and it stays laid-out. */
+  position: absolute;
+  right: 6px;
+  top: 50%;
+  transform: translateY(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding-left: 14px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.04em;
+  color: var(--fp-text-muted);
+  background: linear-gradient(90deg, transparent, var(--fp-surface) 24%, var(--fp-surface));
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+.fs-tree-row:hover .fs-tree-actions,
+.fs-tree-row:focus-within .fs-tree-actions { opacity: 1; }
+.fs-tree-action { border-radius: 4px; padding: 1px 5px; cursor: pointer; }
+.fs-tree-action:hover { background: var(--fp-surface); color: var(--fp-text); }
+.fs-tree-action--danger:hover { color: #d98a6a; }
+
+/* Outline → Contents card */
+.fs-contents-item {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  width: 100%;
+  padding: 5px 10px;
+  border-radius: 6px;
+  text-align: left;
+  font-size: 14px;
+  color: var(--fp-text-secondary);
+  background: transparent;
+  cursor: pointer;
+  transition: background 110ms ease, color 110ms ease;
+}
+.fs-contents-item:hover { background: var(--fp-surface); color: var(--fp-text); }
+.fs-contents-folio {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  color: var(--fp-accent);
+  flex-shrink: 0;
+  min-width: 20px;
+}
+.fs-contents-text { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* =====================================================================
+   SIGNATURE SHELF EMPTY STATE (Welcome) — three cream index cards.
+   ===================================================================== */
+.fs-shelf-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 14px;
+  margin-top: 6px;
+  cursor: default;
+}
+.fs-shelf-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 16px 16px 44px;
+  text-align: left;
+  background: var(--fp-surface, rgba(255, 255, 255, 0.55));
+  border: 1px solid var(--fp-border, #d9cfb8);
+  border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 10px 24px -18px rgba(43, 36, 27, 0.5);
+  cursor: pointer;
+  transition: transform 180ms cubic-bezier(0.16, 1, 0.3, 1), border-color 180ms ease, box-shadow 180ms ease;
+}
+.fs-shelf-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--accent, #8b5a3c);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.5) inset, 0 18px 32px -20px rgba(43, 36, 27, 0.6);
+}
+.fs-shelf-card-title {
+  font-family: var(--font-display, 'Cormorant Garamond', serif);
+  font-style: italic;
+  font-size: 21px;
+  line-height: 1.1;
+  color: var(--fg, #2a241b);
+}
+.fs-shelf-card-desc {
+  font-family: var(--font-body, 'Source Serif 4', Georgia, serif);
+  font-size: 13.5px;
+  line-height: 1.4;
+  color: var(--muted, #6b6053);
+}
+.fs-shelf-stamp {
+  position: absolute;
+  left: 16px;
+  bottom: 14px;
+  font-family: var(--font-mono, monospace);
+  font-size: 9px;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--accent, #8b5a3c);
+  border: 1px solid color-mix(in srgb, var(--accent, #8b5a3c) 45%, transparent);
+  border-radius: 3px;
+  padding: 2px 7px;
+}
+.fs-shelf-intro {
+  font-family: var(--font-display, 'Cormorant Garamond', serif);
+  font-style: italic;
+  font-size: 19px;
+  color: var(--muted, #6b6053);
+  margin-bottom: 4px;
+}
+
+/* =====================================================================
+   WRITING GOAL — a slim terracotta meter in the status bar plus a small
+   "index-card" popover that floats above the bar. The popover is a real
+   positioned overlay (the component sets bottom/left|right inline and flips
+   near the right edge); these rules make that positioning live and give the
+   meter a visible fill with a distinct completed state.
+   ===================================================================== */
+.fs-goal-meter {
+  display: inline-block;
+  width: 34px;
+  height: 4px;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--fp-text-muted) 30%, transparent);
+  overflow: hidden;
+  vertical-align: middle;
+  flex-shrink: 0;
+}
+.fs-goal-fill {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  max-width: 100%;
+  border-radius: inherit;
+  background: var(--fp-accent);
+  transition: width 220ms cubic-bezier(0.16, 1, 0.3, 1), background 160ms ease;
+}
+.fs-goal-fill.is-complete {
+  background: var(--fp-accent-hover);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--fp-accent-hover) 60%, transparent);
+}
+
+.fs-goal-card {
+  position: absolute;
+  z-index: 60;
+  width: 240px;
+  max-width: min(240px, calc(100vw - 24px));
+  padding: 12px 13px 13px;
+  border-radius: 10px;
+  border: 1px solid var(--fp-border);
+  background: var(--fp-surface);
+  color: var(--fp-text);
+  box-shadow: 0 18px 44px -18px rgba(0, 0, 0, 0.6);
+}
+.fs-goal-card-head {
+  font-family: var(--font-display);
+  font-size: 16px;
+  line-height: 1.1;
+  color: var(--fp-text);
+}
+.fs-goal-card-sub {
+  margin-top: 3px;
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--fp-text-muted);
+}
+.fs-goal-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 10px;
+}
+.fs-goal-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  height: 30px;
+  border-radius: 6px;
+  border: 1px solid var(--fp-border);
+  background: var(--fp-bg);
+  color: var(--fp-text);
+  font-size: 13px;
+  padding: 0 9px;
+  outline: none;
+  transition: border-color 120ms ease;
+}
+.fs-goal-input:focus { border-color: var(--fp-accent); }
+.fs-goal-unit {
+  flex-shrink: 0;
+  font-size: 11px;
+  color: var(--fp-text-muted);
+}
+.fs-goal-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 11px;
+}
+
+/* =====================================================================
+   NAMED SESSIONS — the saved-workspace rows in the Sessions overlay,
+   styled to match the shelf/tree list + hover-revealed row actions.
+   ===================================================================== */
+.fs-session-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border-radius: 8px;
+  color: var(--fp-text-secondary);
+  transition: background 110ms ease, color 110ms ease;
+}
+.fs-session-row:hover { background: var(--fp-surface); color: var(--fp-text); }
+.fs-session-actions {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  flex-shrink: 0;
+  opacity: 0;
+  transition: opacity 120ms ease;
+}
+/* Reveal on hover/focus like the tree row actions; opacity (not display:none)
+   keeps them laid out and reachable by keyboard + E2E. */
+.fs-session-row:hover .fs-session-actions,
+.fs-session-row:focus-within .fs-session-actions { opacity: 1; }
+.fs-session-action {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 28px;
+  width: 28px;
+  border-radius: 6px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--fp-text-muted);
+  cursor: pointer;
+  transition: background 110ms ease, color 110ms ease, border-color 110ms ease;
+}
+.fs-session-action:hover {
+  background: var(--fp-accent-soft);
+  color: var(--fp-text);
+  border-color: color-mix(in srgb, var(--fp-accent) 40%, transparent);
+}
+.fs-session-action--danger:hover {
+  color: #d98a6a;
+  background: color-mix(in srgb, #d98a6a 14%, transparent);
+  border-color: color-mix(in srgb, #d98a6a 42%, transparent);
+}
+
+/* =====================================================================
+   FOCUS MODE — hide the file-tree shelf without unmounting it, so the
+   tree keeps its local expand/collapse state across F11 on/off. The
+   wrapper is a normal flex child when visible; display:none when hidden.
+   ===================================================================== */
+.fs-focus-hidden { display: none; }
+
+/* Reduced motion support for accessibility */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

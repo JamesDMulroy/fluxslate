@@ -1,0 +1,6 @@
+# Local scratch, build output and logs (repo hygiene, 2026-11-26)
+.tmp/
+dist/
+node_modules/
+target/
+*.log

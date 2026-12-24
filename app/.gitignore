@@ -1,0 +1,8 @@
+.swarm_state/
+
+# Playwright / QC artifacts (screenshots, traces, reports) — never commit
+.artifacts/
+e2e/.artifacts/
+e2e/diag.mjs
+playwright-report/
+test-results/

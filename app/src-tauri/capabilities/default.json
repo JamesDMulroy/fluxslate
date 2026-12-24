@@ -1,0 +1,19 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Default capabilities for FluxSlate. The renderer has no fs or dialog plugin permission: files and folders are chosen in Rust dialogs (fs_pick_workspace, fs_pick_open_file, fs_pick_save_file) and read or written only through the confined fs_* commands (workspace roots plus exactly the picked files).",
+  "windows": [
+    "main"
+  ],
+  "permissions": [
+    "core:default",
+    "core:window:default",
+    "core:window:allow-minimize",
+    "core:window:allow-maximize",
+    "core:window:allow-toggle-maximize",
+    "core:window:allow-close",
+    "core:window:allow-start-dragging",
+    "core:window:allow-is-maximized",
+    "core:window:allow-set-focus"
+  ]
+}

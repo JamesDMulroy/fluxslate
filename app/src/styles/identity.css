@@ -1,0 +1,67 @@
+/* Auto-generated identity tokens — Notes / docs / wiki — feels like reading on warm paper */
+/* theme: warm-paper */
+/* DO NOT make every app look the same. This file gives FluxSlate a distinct visual identity. */
+
+:root {
+  /* palette */
+  --bg: #F4EFE6;
+  --fg: #2A241B;
+  --accent: #8B5A3C;
+  --accent-2: #C9A66B;
+  --surface: #FBF8F1;
+  --border: #D9CFB8;
+  --muted: #6B6053;
+
+  /* typography */
+  --font-body: 'Source Serif 4', 'Charter', Georgia, serif;
+  --font-display: 'Cormorant Garamond', Georgia, serif;
+  --font-mono: 'Iosevka', 'JetBrains Mono', monospace;
+
+  /* shape */
+  --radius: 4px;
+  --radius-sm: 2px;
+  --shadow: 0 2px 6px rgba(43, 36, 27, 0.08);
+  --gradient: linear-gradient(180deg, #FBF8F1 0%, #F4EFE6 100%);
+
+  /* density */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-6: 24px;
+  --space-8: 32px;
+}
+
+html, body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+}
+
+code, pre, kbd, samp {
+  font-family: var(--font-mono);
+}
+
+/* :where() keeps the specificity at zero so pill and round buttons keep their own radius. */
+:where(button, .btn, [role="button"]) {
+  border-radius: var(--radius);
+}
+
+.card, .panel, .surface {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+
+.accent {
+  color: var(--accent);
+}
+
+.gradient-bg {
+  background: var(--gradient);
+}
