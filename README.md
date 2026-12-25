@@ -2,7 +2,7 @@
 
 FluxSlate is a free, offline-first desktop app for notes, Markdown documents, and code —
 a personal commonplace book that keeps your work in plain files on your own disk. Built
-with Tauri 2 + React + TypeScript; current version 0.3.2.
+with Tauri 2 + React + TypeScript; current version 0.3.3.
 
 - No accounts, no servers, no cloud sync — your workspace files stay local; a few
   optional features only make network calls if you turn them on. See `PRIVACY.md` for
@@ -59,7 +59,7 @@ FluxSlate collects nothing. See `PRIVACY.md`.
 
 - Export is PDF only: there is no HTML, Markdown, Word or LaTeX export and no Print command (export a PDF and print that).
 - Code blocks inside notes are not syntax-highlighted; code files are.
-- Comments cannot be added in 0.3.2; comment highlights in existing documents are kept.
+- Comments cannot be added in 0.3.3; comment highlights in existing documents are kept.
 - There is no split preview.
 
 ## Updates

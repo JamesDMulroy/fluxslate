@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.3]
+
+### Fixed
+- **Installer:** Setup asks about removing earlier settings and data only when some exist, and keeps them unless you choose otherwise. A silent install never asks and keeps them.
+
+### Security
+- **Dependencies:** Tauri is updated to 2.13. The Linux window libraries it brings in no longer include the old glib version that had a known advisory.
+
 ## [0.3.2]
 
 ### Security
