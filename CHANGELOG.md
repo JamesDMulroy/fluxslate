@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.3.4]
+
+### Fixed
+- **Installer:** Setup no longer asks about removing earlier settings and data when the data folders exist but are empty.
+
+### Changed
+- **Notices:** The third-party notice lists are regenerated from the current locked dependencies.
+
 ## [0.3.3]
 
 ### Fixed
