@@ -45,7 +45,13 @@ const LANG_LABELS: Record<Language, string> = {
 };
 
 function stripHtml(html: string): string {
-  return html.replace(/<[^>]*>/g, "").replace(/&nbsp;/g, " ");
+  let previous: string;
+  let text = html;
+  do {
+    previous = text;
+    text = text.replace(/<[^>]*>/g, "");
+  } while (text !== previous);
+  return text.replace(/&nbsp;/g, " ");
 }
 
 interface StatusDropdownOption {

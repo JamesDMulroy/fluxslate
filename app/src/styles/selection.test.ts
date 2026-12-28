@@ -15,7 +15,7 @@ describe("text selection", () => {
   });
 
   it("puts the selectable rule after the app-wide user-select: none", () => {
-    expect(globals.indexOf("user-select: text;\n}".replace("\n", globals.includes("\r\n") ? "\r\n" : "\n")))
+    expect(globals.indexOf("user-select: text;\n}".replace(/\n/g, globals.includes("\r\n") ? "\r\n" : "\n")))
       .toBeGreaterThan(globals.indexOf("user-select: none;"));
   });
 });

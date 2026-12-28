@@ -38,7 +38,7 @@ Our community moderators will address issues and conflicts in the following way:
 
 ### Our Contact Information
 
-If you have any questions, concerns, or ideas, please don't hesitate to reach out to us at [jamesmulroy.com](https://jamesmulroy.com).
+If you have any questions, concerns, or ideas, please don't hesitate to reach out to us through [jamesmulroy.com](https://jamesmulroy.com).
 
 ### Acknowledgements
 
@@ -50,7 +50,7 @@ This work is licensed under the [CC BY 4.0](https://creativecommons.org/licenses
 
 ### Version
 
-This version of the code of conduct is 1.0.  It was last updated on 2024-03-01.  If you would like to propose changes, please email us at [jamesmulroy.com](https://jamesmulroy.com).
+This version of the code of conduct is 1.0.  It was last updated on 2024-03-01.  If you would like to propose changes, please contact us through [jamesmulroy.com](https://jamesmulroy.com).
 
 ### Translations
 

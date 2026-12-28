@@ -19,7 +19,15 @@ function decodeEntities(text: string): string {
 
 function plainText(value: string): string {
   // Strip tags, decode, then strip again: an encoded tag (&lt;b&gt;) must not come back as markup.
-  const stripTags = (text: string) => text.replace(/<[^>]*>/g, "");
+  const stripTags = (text: string) => {
+    let previous: string;
+    let current = text;
+    do {
+      previous = current;
+      current = current.replace(/<[^>]*>/g, "");
+    } while (current !== previous);
+    return current;
+  };
   return stripTags(decodeEntities(stripTags(value))).trim().slice(0, 200);
 }
 

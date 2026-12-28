@@ -744,7 +744,7 @@ function tiptapToMarkdown(blocks: BlockNode[]): string {
         break;
       case "table":
         block.content.forEach((row, index) => {
-          const cells = row.content.map((cell) => extractPlainText(cell.content).replace(/\|/g, "\\|"));
+          const cells = row.content.map((cell) => extractPlainText(cell.content).replace(/[\\|]/g, "\\$&"));
           lines.push(`| ${cells.join(" | ")} |`);
           if (index === 0) lines.push(`| ${cells.map(() => "---").join(" | ")} |`);
         });

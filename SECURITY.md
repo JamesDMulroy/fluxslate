@@ -9,8 +9,8 @@ Only the latest release receives security fixes.
 
 ## Reporting a Vulnerability
 
-Please report security issues by email to the maintainer at
-<https://jamesmulroy.com>. Do not open a public issue for an unpatched vulnerability.
+Please report security issues privately with GitHub private vulnerability reporting:
+<https://github.com/JamesDMulroy/fluxslate/security/advisories/new>. Do not open a public issue for an unpatched vulnerability.
 
 We will respond within **5 business days**. Our response will include:
 

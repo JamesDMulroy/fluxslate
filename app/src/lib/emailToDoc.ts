@@ -68,22 +68,35 @@ export interface DocBlock {
 
 /** Strip basic HTML tags + decode the most common entities. */
 export function htmlToPlainText(html: string): string {
-    const noScripts = html
-        .replace(/<script[\s\S]*?<\/script>/gi, "")
-        .replace(/<style[\s\S]*?<\/style>/gi, "");
+    // Repeat each removal until nothing changes, so a removal cannot leave a new tag behind.
+    const untilStable = (text: string, pattern: RegExp, replacement: string): string => {
+        let previous: string;
+        let current = text;
+        do {
+            previous = current;
+            current = current.replace(pattern, replacement);
+        } while (current !== previous);
+        return current;
+    };
+    const noScripts = untilStable(
+        untilStable(html, /<script\b[^>]*>[\s\S]*?<\/script\b[^>]*>/gi, ""),
+        /<style\b[^>]*>[\s\S]*?<\/style\b[^>]*>/gi,
+        "",
+    );
     const withBreaks = noScripts
         .replace(/<br\s*\/?>/gi, "\n")
-        .replace(/<\/p>/gi, "\n\n")
-        .replace(/<\/div>/gi, "\n")
-        .replace(/<\/li>/gi, "\n");
-    const stripped = withBreaks.replace(/<[^>]+>/g, "");
+        .replace(/<\/p\s*>/gi, "\n\n")
+        .replace(/<\/div\s*>/gi, "\n")
+        .replace(/<\/li\s*>/gi, "\n");
+    const stripped = untilStable(withBreaks, /<[^>]+>/g, "");
+    // Decode the ampersand last so "&amp;lt;" stays the text "&lt;".
     return stripped
         .replace(/&nbsp;/g, " ")
-        .replace(/&amp;/g, "&")
         .replace(/&lt;/g, "<")
         .replace(/&gt;/g, ">")
         .replace(/&quot;/g, '"')
         .replace(/&#39;/g, "'")
+        .replace(/&amp;/g, "&")
         .replace(/[ \t]+\n/g, "\n")
         .replace(/\n{3,}/g, "\n\n")
         .trim();

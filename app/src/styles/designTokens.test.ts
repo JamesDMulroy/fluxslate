@@ -97,7 +97,7 @@ describe("Tailwind fp.* color tokens", () => {
     ]).process("@tailwind utilities;", { from: undefined });
 
     // Tailwind escapes `:` and `/` in generated selectors.
-    const dead = used.filter((cls) => !result.css.includes(`.${cls.replace(/[:/]/g, "\\$&")}`));
+    const dead = used.filter((cls) => !result.css.includes(`.${cls.replace(/[:/\\]/g, "\\$&")}`));
     expect(dead, `these classes are used in src/ but emit no CSS: ${dead.join(", ")}`).toEqual([]);
   });
 
