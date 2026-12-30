@@ -62,6 +62,19 @@ FluxSlate collects nothing. See `PRIVACY.md`.
 - Comments cannot be added in 0.3.4; comment highlights in existing documents are kept.
 - There is no split preview.
 
+## Install
+
+FluxSlate runs on Windows 10 and 11 (64-bit).
+
+1. Open the Releases page of this repository and pick the newest release.
+2. Download `FluxSlate_<version>_x64-setup.exe` (or the `.msi` if you prefer an MSI package).
+3. Optional: compare the file's SHA-256 with the line for it in `SHA256SUMS.txt` from the same release. In PowerShell: `Get-FileHash .\FluxSlate_<version>_x64-setup.exe -Algorithm SHA256`.
+4. Run the installer. The setup.exe installs for the current user and needs no administrator rights; the MSI installs for all users and asks for them.
+
+The installers are not code-signed, so Windows SmartScreen may show "Windows protected your PC". Choose "More info", then "Run anyway". FluxSlate uses the Microsoft Edge WebView2 runtime, which Windows 11 already has; the installer fetches it if it is missing.
+
+To remove FluxSlate, use "Installed apps" in Windows Settings.
+
 ## Updates
 
-FluxSlate never checks for updates by itself. New versions are published at https://jamesmulroy.com/git/. To update, download the installer from that page and run it; your files stay where they are on your disk.
+FluxSlate never checks for updates by itself. New versions are published on the Releases page and at https://jamesmulroy.com/git/. To update, download the new installer and run it; your files stay where they are on your disk.
